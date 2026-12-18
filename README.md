@@ -8,11 +8,12 @@ One newspaper, made for one reader, every morning.
 
 ## How it works
 
-- **Summarise once.** ~35 RSS desks (Dawn, Geo, BBC, Nature, ESPNcricinfo…) are pulled at 06:00 PKT. Each article is summarised, tagged and embedded (768-d, pgvector) exactly once, and that work is shared by every reader.
+- **Summarise once.** 35 RSS desks (Dawn, Geo, BBC, Nature, ESPNcricinfo…) are pulled at 06:00 PKT. Each article is summarised, tagged and embedded (768-d, pgvector) exactly once, and that work is shared by every reader.
+- **Start.** One open question and 12 headlines to keep or kill, then your first paper is ready to print.
 - **Rank per reader.** `0.45·similarity + 0.30·Thompson θ + 0.15·recency + 0.10·coverage`, then MMR (λ = 0.72) for diversity, with ~15% of slots forced *off your beat* so the paper can't shrink into a bubble.
 - **Learn.** Keeps, kills, clicks, dwell time and quiz answers update a Beta prior per desk and nudge the reader vector. Evidence decays 3% a day.
 - **Explain.** Every story flips to show why it was chosen. The Editor's Memo says what the paper believes about you, and you can overrule it in plain words.
-- **One AI call per paper.** The editor's note, the Opposition Bench (the lead argued both ways) and the back-page quiz come from one Zod-validated call, with Gemini → Groq failover. Free tiers end to end.
+- **One AI call per paper.** The editor's note, the Opposition Bench (the lead argued both ways) and the back-page quiz come from one Zod-validated call, with Gemini → Groq failover. Cost follows the number of articles, not readers: free tiers end to end today, and an estimated $0.09 per reader per month at 1,000 readers.
 
 Ranking formula and learning loop in full: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
